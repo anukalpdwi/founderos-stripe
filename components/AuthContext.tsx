@@ -22,6 +22,7 @@ interface AuthContextType {
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
+const API_ORIGIN = (import.meta.env.VITE_API_URL || `${window.location.protocol}//${window.location.hostname}:8000`).replace(/\/$/, '');
 
 export const useAuth = (): AuthContextType => {
   const ctx = useContext(AuthContext);
@@ -53,7 +54,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (savedToken && savedUser) {
         try {
           // Verify token validity with backend
-          const res = await fetch('http://localhost:8000/api/v1/auth/check', {
+          const res = await fetch(`${API_ORIGIN}/api/v1/auth/check`, {
             headers: { 'Authorization': `Bearer ${savedToken}` }
           });
           if (res.ok) {

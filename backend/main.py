@@ -36,8 +36,10 @@ app = FastAPI(
 
 # CORS Configuration
 origins = ["http://localhost:3000", "http://localhost:5173", "http://127.0.0.1:3000"]
+public_url = os.getenv("FOUNDEROS_PUBLIC_URL", "").rstrip("/")
+if public_url.startswith("https://"):
+    origins.append(public_url)
 if os.getenv("ENVIRONMENT", "").lower() == "production":
-    public_url = os.getenv("FOUNDEROS_PUBLIC_URL", "").rstrip("/")
     if not public_url.startswith("https://"):
         raise RuntimeError("FOUNDEROS_PUBLIC_URL must be a public HTTPS origin in production")
     origins = [public_url]
