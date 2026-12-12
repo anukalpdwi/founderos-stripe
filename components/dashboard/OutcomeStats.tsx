@@ -99,7 +99,7 @@ const OutcomeStats: React.FC<OutcomeStatsProps> = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: i * 0.04 }}
-              className="group relative rounded-2xl border border-white/[0.08] bg-[#111114]/90 p-5 flex flex-col justify-between gap-4 hover:border-white/[0.16] transition-all overflow-hidden shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)]"
+              className="group relative rounded-2xl border border-slate-200 bg-white p-5 flex flex-col justify-between gap-4 hover:border-indigo-200 dark:border-white/[0.08] dark:bg-[#111114]/90 dark:hover:border-white/[0.16] transition-all overflow-hidden shadow-[0_6px_20px_-10px_rgba(15,23,42,0.08)]"
             >
               {/* Subtle corner ambient tint */}
               <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${theme.glow} opacity-60 group-hover:opacity-100 transition-opacity`} />
@@ -108,7 +108,7 @@ const OutcomeStats: React.FC<OutcomeStatsProps> = () => {
               <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
               <div className="relative z-10 flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-zinc-400 uppercase tracking-[0.08em] truncate">
+                <span className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-[0.08em] truncate">
                   {stat.label}
                 </span>
                 <div className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 ${theme.icon}`}>
@@ -117,7 +117,7 @@ const OutcomeStats: React.FC<OutcomeStatsProps> = () => {
               </div>
 
               <div className="relative z-10 space-y-1.5">
-                <div className="text-3xl font-extrabold tracking-tight text-white tabular-nums leading-none">
+                <div className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white tabular-nums leading-none">
                   {stat.value}
                 </div>
                 <div className="min-h-[18px] flex items-center gap-1.5 text-xs">
@@ -128,9 +128,9 @@ const OutcomeStats: React.FC<OutcomeStatsProps> = () => {
                     </span>
                   )}
                   {stat.suffix ? (
-                    <span className="text-zinc-400 truncate">{stat.suffix}</span>
+                    <span className="text-slate-500 dark:text-zinc-400 truncate">{stat.suffix}</span>
                   ) : (
-                    <span className="text-zinc-500">this week</span>
+                    <span className="text-slate-400 dark:text-zinc-500">this week</span>
                   )}
                 </div>
               </div>

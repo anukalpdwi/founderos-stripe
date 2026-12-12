@@ -85,7 +85,7 @@ const AgentWorkforce: React.FC<AgentWorkforceProps> = ({ onNavigate }) => {
 
         <button
           onClick={() => onNavigate?.('agents')}
-          className="text-xs font-medium text-zinc-400 hover:text-white flex items-center gap-1 transition-colors cursor-pointer bg-transparent border-none"
+          className="text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white flex items-center gap-1 transition-colors cursor-pointer bg-transparent border-none"
         >
           All agents <ArrowUpRight size={13} />
         </button>
@@ -104,7 +104,7 @@ const AgentWorkforce: React.FC<AgentWorkforceProps> = ({ onNavigate }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: i * 0.05 }}
               onClick={() => onNavigate?.(targetScreen)}
-              className="group relative rounded-2xl border border-white/[0.08] bg-[#111114]/90 p-5 flex flex-col justify-between gap-4 hover:border-emerald-500/35 hover:bg-[#141418] cursor-pointer transition-all overflow-hidden shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)]"
+              className="group relative rounded-2xl border border-slate-200 bg-white p-5 flex flex-col justify-between gap-4 hover:border-emerald-300 hover:bg-emerald-50/20 dark:border-white/[0.08] dark:bg-[#111114]/90 dark:hover:border-emerald-500/35 dark:hover:bg-[#141418] cursor-pointer transition-all overflow-hidden shadow-[0_6px_20px_-10px_rgba(15,23,42,0.08)]"
             >
               {/* Subtle emerald top glow on hover */}
               <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -115,24 +115,24 @@ const AgentWorkforce: React.FC<AgentWorkforceProps> = ({ onNavigate }) => {
                     <IconComponent size={18} />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-[15px] font-semibold text-white truncate">{agent.name}</h3>
+                    <h3 className="text-[15px] font-semibold text-slate-900 dark:text-white truncate">{agent.name}</h3>
                     <div className="flex items-center gap-1.5 mt-0.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      <span className="text-[11px] font-medium text-emerald-400/90">Running autonomously</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400/90">Running autonomously</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="w-8 h-8 rounded-lg bg-white/[0.04] group-hover:bg-emerald-500/15 border border-white/[0.06] group-hover:border-emerald-500/30 flex items-center justify-center text-zinc-400 group-hover:text-emerald-300 transition-all shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-slate-50 group-hover:bg-emerald-50 border border-slate-200 group-hover:border-emerald-200 flex items-center justify-center text-slate-400 group-hover:text-emerald-600 dark:bg-white/[0.04] dark:group-hover:bg-emerald-500/15 dark:border-white/[0.06] dark:group-hover:border-emerald-500/30 dark:text-zinc-400 dark:group-hover:text-emerald-300 transition-all shrink-0">
                   <ArrowUpRight size={15} />
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/[0.06]">
+              <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100 dark:border-white/[0.06]">
                 {agent.metrics_when_active.slice(0, 2).map((metric) => (
                   <span
                     key={metric}
-                    className="text-xs font-medium text-zinc-300 bg-white/[0.04] border border-white/[0.06] px-2.5 py-1 rounded-lg"
+                    className="text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200 dark:text-zinc-300 dark:bg-white/[0.04] dark:border-white/[0.06] px-2.5 py-1 rounded-lg"
                   >
                     {metric}
                   </span>

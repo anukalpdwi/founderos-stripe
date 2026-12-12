@@ -18,14 +18,14 @@ import type { PersistentTask } from '../../types';
 const parseMarkdown = (text: string) => {
   if (!text) return '';
   let html = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  html = html.replace(/`([^`]+)`/g, '<code style="background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 6px; font-size: 0.88em; color: #E4E4E7;">$1</code>');
-  html = html.replace(/\*\*(.*?)\*\*/g, '<strong style="color: #FFFFFF; font-weight: 600;">$1</strong>');
-  html = html.replace(/\*(.*?)\*/g, '<em style="color: #E4E4E7;">$1</em>');
-  html = html.replace(/^### (.*$)/gim, '<h3 style="color: #FFFFFF; font-weight: 700; font-size: 1.05em; margin-bottom: 6px; margin-top: 14px;">$1</h3>');
-  html = html.replace(/^## (.*$)/gim, '<h2 style="color: #FFFFFF; font-weight: 700; font-size: 1.2em; margin-bottom: 8px; margin-top: 16px;">$1</h2>');
-  html = html.replace(/^# (.*$)/gim, '<h1 style="color: #FFFFFF; font-weight: 700; font-size: 1.35em; margin-bottom: 8px; margin-top: 16px;">$1</h1>');
-  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color: #A78BFA; text-decoration: underline; font-weight: 500;">$1</a>');
-  html = html.replace(/^---/gim, '<hr style="border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 20px 0;" />');
+  html = html.replace(/`([^`]+)`/g, '<code style="background: hsl(var(--secondary)); border: 1px solid hsl(var(--border)); padding: 2px 6px; border-radius: 6px; font-size: 0.86em; font-family: \'JetBrains Mono\', monospace; color: hsl(var(--foreground));">$1</code>');
+  html = html.replace(/\*\*(.*?)\*\*/g, '<strong style="color: hsl(var(--foreground)); font-weight: 700;">$1</strong>');
+  html = html.replace(/\*(.*?)\*/g, '<em style="color: hsl(var(--foreground)); opacity: 0.9;">$1</em>');
+  html = html.replace(/^### (.*$)/gim, '<h3 style="color: hsl(var(--foreground)); font-weight: 700; font-size: 1.05em; margin-bottom: 6px; margin-top: 14px;">$1</h3>');
+  html = html.replace(/^## (.*$)/gim, '<h2 style="color: hsl(var(--foreground)); font-weight: 700; font-size: 1.2em; margin-bottom: 8px; margin-top: 16px;">$1</h2>');
+  html = html.replace(/^# (.*$)/gim, '<h1 style="color: hsl(var(--foreground)); font-weight: 800; font-size: 1.35em; margin-bottom: 8px; margin-top: 16px;">$1</h1>');
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color: hsl(var(--primary)); text-decoration: underline; font-weight: 600;">$1</a>');
+  html = html.replace(/^---/gim, '<hr style="border: none; border-top: 1px solid hsl(var(--border)); margin: 20px 0;" />');
   return html;
 };
 
@@ -587,13 +587,13 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
         onClick={() => loadSpecificConversation(c.id)}
         className={`group relative flex items-center gap-2.5 px-2.5 py-2 rounded-lg cursor-pointer transition-colors ${
           active
-            ? 'bg-white/[0.08] text-white'
-            : 'text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200'
+            ? 'bg-indigo-50 text-indigo-700 dark:bg-white/[0.08] dark:text-white'
+            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-white/[0.04] dark:hover:text-zinc-200'
         }`}
       >
         <MessageSquare
           size={13}
-          className={`shrink-0 ${active ? 'text-violet-400' : 'text-zinc-500 group-hover:text-zinc-400'}`}
+          className={`shrink-0 ${active ? 'text-indigo-600 dark:text-violet-400' : 'text-slate-400 group-hover:text-slate-600 dark:text-zinc-500 dark:group-hover:text-zinc-400'}`}
         />
         <span className={`flex-1 text-[12.5px] truncate ${active ? 'font-semibold' : 'font-medium'}`}>
           {c.title}
@@ -618,8 +618,8 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
         <div
           className={`relative w-full rounded-2xl border transition-all duration-300 backdrop-blur-2xl ${
             focussed
-              ? 'border-violet-500/50 bg-[#141419]/95 shadow-[0_0_48px_-12px_rgba(139,92,246,0.3)]'
-              : 'border-white/[0.1] bg-[#111114]/90 hover:border-white/[0.16] shadow-[0_16px_40px_-14px_rgba(0,0,0,0.7)]'
+              ? 'border-indigo-500/60 bg-white shadow-[0_12px_36px_-10px_rgba(79,70,229,0.22)] dark:border-violet-500/50 dark:bg-[#141419]/95 dark:shadow-[0_0_48px_-12px_rgba(139,92,246,0.3)]'
+              : 'border-slate-200 bg-white hover:border-slate-300 shadow-[0_8px_28px_-10px_rgba(15,23,42,0.08)] dark:border-white/[0.1] dark:bg-[#111114]/90 dark:hover:border-white/[0.16] dark:shadow-[0_16px_40px_-14px_rgba(0,0,0,0.7)]'
           } ${isHero ? 'p-6 rounded-3xl' : isCompact ? 'p-4 px-5' : 'p-4 px-5'}`}
         >
           <textarea
@@ -642,26 +642,26 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
               }
             }}
             disabled={isProcessing}
-            className={`w-full border-none bg-transparent text-white placeholder:text-zinc-500 resize-none outline-none font-sans leading-relaxed ${
+            className={`w-full border-none bg-transparent text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-500 resize-none outline-none font-sans leading-relaxed ${
               isHero ? 'text-[16px]' : 'text-[14.5px]'
             } ${isProcessing ? 'opacity-50' : ''}`}
           />
 
-          <div className={`flex items-center justify-between gap-3 ${isHero ? 'pt-3 mt-2 border-t border-white/[0.06]' : 'pt-2 mt-1 border-t border-white/[0.05]'}`}>
+          <div className={`flex items-center justify-between gap-3 ${isHero ? 'pt-3 mt-2 border-t border-slate-200/80 dark:border-white/[0.06]' : 'pt-2 mt-1 border-t border-slate-100 dark:border-white/[0.05]'}`}>
             <div className="relative flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setFocusMenuOpen(!focusMenuOpen)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.09] border border-white/[0.07] text-xs font-medium text-zinc-300 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/70 border border-slate-200 text-xs font-medium text-slate-700 dark:bg-white/[0.05] dark:hover:bg-white/[0.09] dark:border-white/[0.07] dark:text-zinc-300 transition-colors cursor-pointer"
               >
-                <Zap size={12} className="text-violet-400" />
+                <Zap size={12} className="text-indigo-600 dark:text-violet-400" />
                 <span>{activeFocusObj.label}</span>
-                <ChevronDown size={12} className="text-zinc-500" />
+                <ChevronDown size={12} className="text-slate-400 dark:text-zinc-500" />
               </button>
 
               {focusMenuOpen && (
                 <div
-                  className="absolute bottom-full left-0 mb-2 w-56 rounded-xl border border-white/[0.1] bg-zinc-950/95 backdrop-blur-xl shadow-2xl p-1.5 z-50"
+                  className="absolute bottom-full left-0 mb-2 w-56 rounded-xl border border-slate-200 bg-white shadow-xl dark:border-white/[0.1] dark:bg-zinc-950/95 backdrop-blur-xl p-1.5 z-50"
                   onMouseLeave={() => setFocusMenuOpen(false)}
                 >
                   {FOCUS_MODES.map(mode => (
@@ -674,8 +674,8 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
                       }}
                       className={`w-full text-left px-3 py-2 rounded-lg transition-colors cursor-pointer border-none flex flex-col ${
                         selectedFocus === mode.id
-                          ? 'bg-violet-500/15 text-white'
-                          : 'bg-transparent text-zinc-300 hover:bg-white/[0.06]'
+                          ? 'bg-indigo-50 text-indigo-700 dark:bg-violet-500/15 dark:text-white'
+                          : 'bg-transparent text-slate-700 hover:bg-slate-100 dark:text-zinc-300 dark:hover:bg-white/[0.06]'
                       }`}
                     >
                       <span className="text-xs font-semibold">{mode.label}</span>
@@ -713,7 +713,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
                 type="button"
                 title="Attach context (.txt, .md, .csv, .json)"
                 onClick={() => fileInputRef.current?.click()}
-                className="p-2 rounded-lg text-zinc-500 hover:text-zinc-200 hover:bg-white/[0.05] transition-colors bg-transparent border-none cursor-pointer"
+                className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:text-zinc-500 dark:hover:text-zinc-200 dark:hover:bg-white/[0.05] transition-colors bg-transparent border-none cursor-pointer"
               >
                 <Paperclip size={15} />
               </button>
@@ -724,8 +724,8 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
                 disabled={isProcessing || !goalInput.trim()}
                 className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-semibold transition-all border-none ${
                   goalInput.trim() && !isProcessing
-                    ? 'bg-white text-zinc-950 hover:bg-zinc-200 cursor-pointer shadow-[0_0_20px_rgba(255,255,255,0.2)]'
-                    : 'bg-white/[0.08] text-zinc-500 cursor-not-allowed'
+                    ? 'bg-indigo-600 text-white hover:bg-indigo-700 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 cursor-pointer shadow-sm'
+                    : 'bg-slate-100 text-slate-400 dark:bg-white/[0.08] dark:text-zinc-500 cursor-not-allowed'
                 }`}
               >
                 <span>Execute</span>
@@ -741,14 +741,14 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
   return (
     <div className="flex h-full w-full overflow-hidden relative">
       {/* ═══ Left History Sidebar (Refined & Compact) ═══ */}
-      <aside className="w-[244px] shrink-0 flex flex-col px-3.5 py-5 border-r border-white/[0.06] bg-zinc-950/40 h-full">
+      <aside className="w-[244px] shrink-0 flex flex-col px-3.5 py-5 border-r border-slate-200/80 bg-white/70 dark:border-white/[0.06] dark:bg-zinc-950/40 h-full">
         <div className="flex flex-col gap-2 mb-5">
           <button
             onClick={handleDashboardHome}
             className={`w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 transition-all cursor-pointer ${
               !isChatActive && !isNewChatMode
-                ? 'bg-emerald-500/[0.12] border border-emerald-500/30 text-emerald-300 shadow-[0_0_20px_-6px_rgba(16,185,129,0.3)]'
-                : 'bg-white/[0.03] border border-white/[0.06] text-zinc-300 hover:bg-white/[0.07] hover:text-white'
+                ? 'bg-emerald-50 border border-emerald-200 text-emerald-700 dark:bg-emerald-500/[0.12] dark:border-emerald-500/30 dark:text-emerald-300'
+                : 'bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 dark:bg-white/[0.03] dark:border-white/[0.06] dark:text-zinc-300 dark:hover:bg-white/[0.07] dark:hover:text-white'
             }`}
           >
             <LayoutDashboard size={14} />
@@ -759,8 +759,8 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
             onClick={handleNewChat}
             className={`w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
               isNewChatMode && !isChatActive
-                ? 'bg-violet-500/20 border border-violet-500/40 text-violet-200 shadow-[0_0_24px_-6px_rgba(139,92,246,0.4)]'
-                : 'bg-violet-500/10 border border-violet-500/20 text-violet-300 hover:bg-violet-500/[0.18] hover:border-violet-500/35'
+                ? 'bg-indigo-600 border border-indigo-600 text-white shadow-sm dark:bg-violet-500/20 dark:border-violet-500/40 dark:text-violet-200'
+                : 'bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 dark:bg-violet-500/10 dark:border-violet-500/20 dark:text-violet-300 dark:hover:bg-violet-500/[0.18]'
             }`}
           >
             <span className="flex items-center gap-2.5">
@@ -828,20 +828,20 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
                 <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2.5 mb-2.5">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[10px] font-semibold text-zinc-300 uppercase tracking-[0.12em]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-semibold text-slate-700 dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-zinc-300 uppercase tracking-[0.12em] shadow-xs">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                         {stageStr} Stage
                       </span>
                       <button
                         onClick={() => onNavigate('settings')}
-                        className="text-xs text-zinc-500 hover:text-zinc-200 transition-colors bg-transparent border-none cursor-pointer underline decoration-white/15 underline-offset-4"
+                        className="text-xs text-slate-500 hover:text-slate-900 dark:text-zinc-500 dark:hover:text-zinc-200 transition-colors bg-transparent border-none cursor-pointer underline decoration-slate-300 dark:decoration-white/15 underline-offset-4"
                       >
                         Change stage
                       </button>
                     </div>
-                    <h1 className="text-3xl sm:text-[38px] font-extrabold tracking-[-0.035em] text-white leading-tight">
+                    <h1 className="text-3xl sm:text-[38px] font-extrabold tracking-[-0.035em] text-slate-900 dark:text-white leading-tight">
                       {getGreeting()},{' '}
-                      <span className="bg-gradient-to-r from-violet-400 via-fuchsia-300 to-emerald-400 bg-clip-text text-transparent">
+                      <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-emerald-600 dark:from-violet-400 dark:via-fuchsia-300 dark:to-emerald-400 bg-clip-text text-transparent">
                         {userName}.
                       </span>
                     </h1>
@@ -849,9 +849,9 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
 
                   <button
                     onClick={handleNewChat}
-                    className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-semibold text-white transition-all cursor-pointer shrink-0 shadow-sm"
+                    className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] dark:border-white/[0.1] dark:text-white transition-all cursor-pointer shrink-0 shadow-sm"
                   >
-                    <Sparkles size={14} className="text-violet-400" />
+                    <Sparkles size={14} className="text-indigo-600 dark:text-violet-400" />
                     <span>New Jarvis Mission</span>
                   </button>
                 </header>
@@ -860,7 +860,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
                 <div className="space-y-3">
                   {renderComposer('compact')}
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-medium text-zinc-500 mr-1">Quick launch:</span>
+                    <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-500 mr-1">Quick launch:</span>
                     {MISSION_STARTERS.map((starter) => {
                       const Icon = starter.icon;
                       return (
@@ -868,9 +868,9 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
                           key={starter.title}
                           type="button"
                           onClick={() => handleSend(starter.prompt)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.07] hover:border-white/[0.15] text-xs font-medium text-zinc-300 hover:text-white transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-indigo-50/60 border border-slate-200 hover:border-indigo-200 text-xs font-medium text-slate-700 hover:text-indigo-700 dark:bg-white/[0.03] dark:hover:bg-white/[0.08] dark:border-white/[0.07] dark:hover:border-white/[0.15] dark:text-zinc-300 dark:hover:text-white transition-all cursor-pointer shadow-2xs"
                         >
-                          <Icon size={12} className="text-violet-400" />
+                          <Icon size={12} className="text-indigo-600 dark:text-violet-400" />
                           <span>{starter.title}</span>
                         </button>
                       );
@@ -922,10 +922,10 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
                   <div className="mx-auto w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500/20 to-emerald-500/15 border border-white/[0.12] flex items-center justify-center shadow-[0_0_30px_-5px_rgba(139,92,246,0.35)]">
                     <Sparkles size={22} className="text-violet-300" />
                   </div>
-                  <h1 className="text-3xl sm:text-[34px] font-extrabold tracking-[-0.03em] text-white">
-                    What are we building, <span className="text-violet-300">{userName}</span>?
+                  <h1 className="text-3xl sm:text-[34px] font-extrabold tracking-[-0.03em] text-slate-900 dark:text-white">
+                    What are we building, <span className="text-indigo-600 dark:text-violet-300">{userName}</span>?
                   </h1>
-                  <p className="text-sm text-zinc-400 max-w-md mx-auto leading-relaxed">
+                  <p className="text-sm text-slate-500 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
                     Delegate lead discovery, personalized outreach, content, or strategic research to Jarvis.
                   </p>
                 </div>
@@ -944,16 +944,16 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.08 + idx * 0.04 }}
                         onClick={() => handleSend(starter.prompt)}
-                        className="group text-left p-5 rounded-2xl border border-white/[0.08] bg-[#111114]/90 hover:bg-[#16161b] hover:border-white/[0.16] transition-all cursor-pointer flex items-start gap-3.5 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)]"
+                        className="group text-left p-5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50/80 hover:border-indigo-200 dark:border-white/[0.08] dark:bg-[#111114]/90 dark:hover:bg-[#16161b] dark:hover:border-white/[0.16] transition-all cursor-pointer flex items-start gap-3.5 shadow-[0_6px_20px_-10px_rgba(15,23,42,0.08)]"
                       >
                         <div className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 ${starter.accent}`}>
                           <Icon size={15} />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="text-[13px] font-semibold text-zinc-100 group-hover:text-white transition-colors">
+                          <div className="text-[13px] font-semibold text-slate-900 group-hover:text-indigo-700 dark:text-zinc-100 dark:group-hover:text-white transition-colors">
                             {starter.title}
                           </div>
-                          <div className="text-xs text-zinc-500 group-hover:text-zinc-400 mt-0.5 line-clamp-1">
+                          <div className="text-xs text-slate-500 group-hover:text-slate-600 dark:text-zinc-500 dark:group-hover:text-zinc-400 mt-0.5 line-clamp-1">
                             {starter.subtitle}
                           </div>
                         </div>
@@ -969,23 +969,23 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
           {isChatActive && (
             <div className="flex-1 w-full max-w-[820px] mx-auto px-6 py-7 pb-48">
               {/* Chat Top Bar */}
-              <div className="flex items-center justify-between mb-7 pb-3.5 border-b border-white/[0.07]">
+              <div className="flex items-center justify-between mb-7 pb-3.5 border-b border-slate-200 dark:border-white/[0.07]">
                 <button
                   onClick={handleDashboardHome}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-xs font-semibold text-zinc-200 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] dark:border-white/[0.08] dark:text-zinc-200 transition-colors cursor-pointer"
                 >
                   <ArrowLeft size={13} />
                   <span>Dashboard</span>
                 </button>
 
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-medium text-zinc-400">
+                  <span className="text-xs font-medium text-slate-500 dark:text-zinc-400">
                     {activeTask ? 'Mission Deliverable' : conversationId ? 'Session History' : 'Jarvis Co-Founder'}
                   </span>
                   <button
                     onClick={handleNewChat}
                     disabled={isProcessing}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-500/[0.12] hover:bg-violet-500/20 border border-violet-500/25 text-xs font-semibold text-violet-300 transition-colors cursor-pointer disabled:opacity-40"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-xs font-semibold text-indigo-700 dark:bg-violet-500/[0.12] dark:hover:bg-violet-500/20 dark:border-violet-500/25 dark:text-violet-300 transition-colors cursor-pointer disabled:opacity-40"
                   >
                     <Plus size={12} />
                     <span>New Chat</span>
@@ -1003,20 +1003,20 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
                     className={`flex gap-4 items-start ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                   >
                     {msg.role === 'assistant' && (
-                      <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500/25 to-violet-500/25 border border-white/[0.12] flex items-center justify-center shrink-0 mt-0.5">
-                        <Bot size={16} className="text-emerald-300" />
+                      <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-50 to-indigo-50 border border-slate-200 dark:from-emerald-500/25 dark:to-violet-500/25 dark:border-white/[0.12] flex items-center justify-center shrink-0 mt-0.5">
+                        <Bot size={16} className="text-emerald-600 dark:text-emerald-300" />
                       </div>
                     )}
 
                     <div
                       className={`group relative flex flex-col ${
                         msg.role === 'user'
-                          ? 'max-w-[78%] rounded-2xl px-4 py-3 bg-violet-500/[0.12] border border-violet-500/20'
-                          : 'flex-1 min-w-0'
+                          ? 'max-w-[78%] rounded-2xl px-4 py-3 bg-indigo-50 border border-indigo-200/80 dark:bg-violet-500/[0.12] dark:border-violet-500/20'
+                          : 'flex-1 min-w-0 rounded-2xl px-5 py-4 bg-white border border-slate-200/80 shadow-xs dark:bg-transparent dark:border-transparent dark:px-0 dark:py-0 dark:shadow-none'
                       }`}
                     >
                       <div
-                        className="text-[15px] leading-[1.7] text-zinc-100 whitespace-pre-wrap break-words"
+                        className="text-[15px] leading-[1.7] text-slate-800 dark:text-zinc-100 whitespace-pre-wrap break-words"
                         dangerouslySetInnerHTML={{
                           __html:
                             msg.role === 'assistant'
@@ -1096,8 +1096,8 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
                               }}
                               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer border ${
                                 aIdx === 0
-                                  ? 'bg-violet-500/20 hover:bg-violet-500/30 border-violet-500/40 text-violet-200'
-                                  : 'bg-white/[0.05] hover:bg-white/[0.1] border-white/[0.1] text-zinc-200'
+                                  ? 'bg-indigo-600 hover:bg-indigo-700 border-indigo-600 text-white dark:bg-violet-500/20 dark:hover:bg-violet-500/30 dark:border-violet-500/40 dark:text-violet-200'
+                                  : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] dark:border-white/[0.1] dark:text-zinc-200'
                               }`}
                             >
                               {act.action === 'copy_message' && copiedIdx === i ? 'Copied!' : act.label}
@@ -1119,7 +1119,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ userName, userId, onNavigate })
                     </div>
 
                     {msg.role === 'user' && (
-                      <div className="w-8 h-8 rounded-full bg-white/[0.08] border border-white/[0.1] flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold text-zinc-200">
+                      <div className="w-8 h-8 rounded-full bg-indigo-100 border border-indigo-200 dark:bg-white/[0.08] dark:border-white/[0.1] flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold text-indigo-700 dark:text-zinc-200">
                         {userName.charAt(0).toUpperCase()}
                       </div>
                     )}

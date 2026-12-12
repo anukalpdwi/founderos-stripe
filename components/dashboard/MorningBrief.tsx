@@ -99,20 +99,20 @@ const MorningBrief: React.FC<MorningBriefProps> = ({ onSuggestPrompt }) => {
 
   if (groupedItems.length === 0) {
     return (
-      <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.04] px-5 py-4 flex items-center justify-between">
+      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 dark:border-emerald-500/20 dark:bg-emerald-500/[0.04] px-5 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3.5">
-          <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-emerald-100 border border-emerald-200 dark:bg-emerald-500/15 dark:border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
             <Zap size={17} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-semibold text-white">All clear — Jarvis is monitoring</h3>
-              <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold uppercase tracking-wider">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">All clear — Jarvis is monitoring</h3>
+              <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 font-semibold uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 Live
               </span>
             </div>
-            <p className="text-xs text-zinc-400 mt-0.5">No urgent pipeline or outreach signals need your attention right now.</p>
+            <p className="text-xs text-slate-600 dark:text-zinc-400 mt-0.5">No urgent pipeline or outreach signals need your attention right now.</p>
           </div>
         </div>
       </div>
@@ -124,10 +124,10 @@ const MorningBrief: React.FC<MorningBriefProps> = ({ onSuggestPrompt }) => {
       {/* Compact Section Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-zinc-400">
             Jarvis Priorities
           </h2>
-          <span className="inline-flex items-center gap-1.5 text-[10px] px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-300 font-semibold border border-violet-500/20">
+          <span className="inline-flex items-center gap-1.5 text-[10px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-violet-500/10 dark:text-violet-300 dark:border-violet-500/20 font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />
             {items.length} {items.length === 1 ? 'signal' : 'signals'}
           </span>
@@ -136,7 +136,7 @@ const MorningBrief: React.FC<MorningBriefProps> = ({ onSuggestPrompt }) => {
         {hasMore && (
           <button
             onClick={() => setExpanded(!expanded)}
-            className="text-xs font-medium text-zinc-400 hover:text-white flex items-center gap-1 transition-colors cursor-pointer bg-transparent border-none"
+            className="text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white flex items-center gap-1 transition-colors cursor-pointer bg-transparent border-none"
           >
             {expanded ? (
               <>Show less <ChevronUp size={13} /></>
@@ -148,7 +148,7 @@ const MorningBrief: React.FC<MorningBriefProps> = ({ onSuggestPrompt }) => {
       </div>
 
       {/* Sleek Stacked Signal List */}
-      <div className="rounded-2xl border border-white/[0.08] bg-[#111114]/90 backdrop-blur-xl divide-y divide-white/[0.06] overflow-hidden shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)]">
+      <div className="rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#111114]/90 backdrop-blur-xl divide-y divide-slate-100 dark:divide-white/[0.06] overflow-hidden shadow-[0_6px_20px_-10px_rgba(15,23,42,0.08)]">
         <AnimatePresence initial={false}>
           {visibleItems.map((item, i) => {
             const isCritical = item.priority >= 100;
@@ -173,7 +173,7 @@ const MorningBrief: React.FC<MorningBriefProps> = ({ onSuggestPrompt }) => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.2, delay: i * 0.04 }}
-                className="group relative flex items-center justify-between gap-4 px-5 py-4 hover:bg-white/[0.03] transition-colors"
+                className="group relative flex items-center justify-between gap-4 px-5 py-4 hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-colors"
               >
                 {/* Left 2.5px status indicator */}
                 <div className={`absolute left-0 top-3 bottom-3 w-[3px] rounded-r-full ${accentBar} opacity-80 group-hover:opacity-100 transition-opacity`} />
@@ -184,16 +184,16 @@ const MorningBrief: React.FC<MorningBriefProps> = ({ onSuggestPrompt }) => {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-semibold text-white truncate">
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white truncate">
                         {item.headline}
                       </h3>
                       {item.count > 1 && (
-                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-300 border border-violet-500/20 shrink-0 tabular-nums">
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-500/20 shrink-0 tabular-nums">
                           ×{item.count}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-zinc-400 truncate mt-0.5">
+                    <p className="text-xs text-slate-500 dark:text-zinc-400 truncate mt-0.5">
                       {item.subtext}
                     </p>
                   </div>
@@ -201,7 +201,7 @@ const MorningBrief: React.FC<MorningBriefProps> = ({ onSuggestPrompt }) => {
 
                 <button
                   onClick={() => onSuggestPrompt(item.cta_prompt)}
-                  className="shrink-0 px-4 py-2 rounded-xl text-xs font-semibold text-zinc-950 bg-white hover:bg-zinc-200 transition-all flex items-center gap-1.5 cursor-pointer border-none shadow-sm"
+                  className="shrink-0 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 dark:text-zinc-950 dark:bg-white dark:hover:bg-zinc-200 transition-all flex items-center gap-1.5 cursor-pointer border-none shadow-sm"
                 >
                   {item.cta_label}
                   <ArrowUpRight size={13} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

@@ -354,8 +354,8 @@ const BillingScreen: React.FC = () => {
             disabled={!!actionBusy}
             style={{
               padding: '9px 14px', borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: 'pointer',
-              background: 'rgba(255,255,255,0.05)', color: 'hsl(var(--foreground))',
-              border: '1px solid rgba(255,255,255,0.12)', display: 'flex', alignItems: 'center', gap: 7,
+              background: 'hsl(var(--card))', color: 'hsl(var(--foreground))',
+              border: '1px solid hsl(var(--border))', display: 'flex', alignItems: 'center', gap: 7,
             }}
             title="Runs a clearly tagged simulated mission showing verified vs failed/duplicate $0.00 billing"
           >
@@ -367,8 +367,8 @@ const BillingScreen: React.FC = () => {
             disabled={!!actionBusy}
             style={{
               padding: '9px 14px', borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: 'pointer',
-              background: 'rgba(255,255,255,0.05)', color: 'hsl(var(--foreground))',
-              border: '1px solid rgba(255,255,255,0.12)', display: 'flex', alignItems: 'center', gap: 7,
+              background: 'hsl(var(--card))', color: 'hsl(var(--foreground))',
+              border: '1px solid hsl(var(--border))', display: 'flex', alignItems: 'center', gap: 7,
             }}
           >
             <Clock size={14} /> {actionBusy === 'clock' ? 'Advancing...' : 'Test Clock Renewal'}
@@ -411,7 +411,7 @@ const BillingScreen: React.FC = () => {
       {/* Top KPI Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 16 }}>
         {/* Card 1: Subscription */}
-        <div className="glass-panel" style={{ padding: 20, borderRadius: 16, border: '1px solid rgba(255,255,255,0.08)' }}>
+        <div className="glass-panel" style={{ padding: 20, borderRadius: 16, border: '1px solid hsl(var(--border))' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
             <span style={{ fontSize: 12, color: 'hsl(var(--muted-foreground))', fontWeight: 600 }}>SUBSCRIPTION STATUS</span>
             <span style={{
@@ -431,23 +431,23 @@ const BillingScreen: React.FC = () => {
         </div>
 
         {/* Card 2: Credit Allowance */}
-        <div className="glass-panel" style={{ padding: 20, borderRadius: 16, border: '1px solid rgba(255,255,255,0.08)' }}>
+        <div className="glass-panel" style={{ padding: 20, borderRadius: 16, border: '1px solid hsl(var(--border))' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
             <span style={{ fontSize: 12, color: 'hsl(var(--muted-foreground))', fontWeight: 600 }}>MONTHLY CREDITS</span>
-            <span style={{ fontSize: 12, fontWeight: 700, color: '#34D399' }}>
+            <span style={{ fontSize: 12, fontWeight: 700, color: '#059669' }}>
               {summary?.remaining_included_credits ?? 100} remaining
             </span>
           </div>
           <div style={{ fontSize: 28, fontWeight: 800, fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
             {summary?.credits_used ?? 0} <span style={{ fontSize: 14, fontWeight: 500, color: 'hsl(var(--muted-foreground))' }}>/ {summary?.included_credits ?? 100}</span>
           </div>
-          <div style={{ height: 6, borderRadius: 999, background: 'rgba(255,255,255,0.08)', marginTop: 10, overflow: 'hidden' }}>
+          <div style={{ height: 6, borderRadius: 999, background: 'hsl(var(--secondary))', marginTop: 10, overflow: 'hidden' }}>
             <div style={{ width: `${creditPct}%`, height: '100%', background: 'linear-gradient(90deg, #10B981, #8B5CF6)', borderRadius: 999 }} />
           </div>
         </div>
 
         {/* Card 3: Additional Usage & Protection */}
-        <div className="glass-panel" style={{ padding: 20, borderRadius: 16, border: '1px solid rgba(255,255,255,0.08)' }}>
+        <div className="glass-panel" style={{ padding: 20, borderRadius: 16, border: '1px solid hsl(var(--border))' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
             <span style={{ fontSize: 12, color: 'hsl(var(--muted-foreground))', fontWeight: 600 }}>ADDITIONAL USAGE ($0.10/CR)</span>
             <ShieldCheck size={16} color="#10B981" />
@@ -461,7 +461,7 @@ const BillingScreen: React.FC = () => {
         </div>
 
         {/* Card 4: Upcoming Stripe Invoice Preview */}
-        <div className="glass-panel" style={{ padding: 20, borderRadius: 16, border: '1px solid rgba(255,255,255,0.08)' }}>
+        <div className="glass-panel" style={{ padding: 20, borderRadius: 16, border: '1px solid hsl(var(--border))' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
             <span style={{ fontSize: 12, color: 'hsl(var(--muted-foreground))', fontWeight: 600 }}>UPCOMING STRIPE INVOICE</span>
             <span style={{
@@ -484,7 +484,7 @@ const BillingScreen: React.FC = () => {
       {/* Middle Row: Usage by AI Agent + Intelligent Spending Controls */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: 16 }}>
         {/* Agent Breakdown */}
-        <div className="glass-panel" style={{ padding: 22, borderRadius: 16, border: '1px solid rgba(255,255,255,0.08)' }}>
+        <div className="glass-panel" style={{ padding: 22, borderRadius: 16, border: '1px solid hsl(var(--border))' }}>
           <h2 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 14px', display: 'flex', alignItems: 'center', gap: 8 }}>
             <Receipt size={16} color="#A78BFA" /> Usage Breakdown by AI Agent
           </h2>
@@ -501,8 +501,8 @@ const BillingScreen: React.FC = () => {
                   key={item.key}
                   style={{
                     display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                    padding: '12px 14px', borderRadius: 12, background: 'rgba(255,255,255,0.03)',
-                    border: '1px solid rgba(255,255,255,0.05)',
+                    padding: '12px 14px', borderRadius: 12, background: 'hsl(var(--secondary))',
+                    border: '1px solid hsl(var(--border))',
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -529,7 +529,7 @@ const BillingScreen: React.FC = () => {
         </div>
 
         {/* Spending Controls & Billing History */}
-        <div className="glass-panel" style={{ padding: 22, borderRadius: 16, border: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div className="glass-panel" style={{ padding: 22, borderRadius: 16, border: '1px solid hsl(var(--border))', display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div>
             <h2 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 8 }}>
               <Sliders size={16} color="#10B981" /> Intelligent Spending Controls
@@ -547,8 +547,8 @@ const BillingScreen: React.FC = () => {
                   onChange={(e) => setLimitDollars(e.target.value)}
                   style={{
                     width: '100%', padding: '9px 12px', borderRadius: 10, fontSize: 13,
-                    background: 'rgba(255,255,255,0.05)', color: 'hsl(var(--foreground))',
-                    border: '1px solid rgba(255,255,255,0.12)',
+                    background: 'hsl(var(--secondary))', color: 'hsl(var(--foreground))',
+                    border: '1px solid hsl(var(--border))',
                   }}
                 />
               </div>
@@ -563,8 +563,8 @@ const BillingScreen: React.FC = () => {
                   onChange={(e) => setThresholdCredits(e.target.value)}
                   style={{
                     width: '100%', padding: '9px 12px', borderRadius: 10, fontSize: 13,
-                    background: 'rgba(255,255,255,0.05)', color: 'hsl(var(--foreground))',
-                    border: '1px solid rgba(255,255,255,0.12)',
+                    background: 'hsl(var(--secondary))', color: 'hsl(var(--foreground))',
+                    border: '1px solid hsl(var(--border))',
                   }}
                 />
               </div>
@@ -609,7 +609,7 @@ const BillingScreen: React.FC = () => {
       </div>
 
       {/* Auditable Execution Ledger */}
-      <div className="glass-panel" style={{ padding: 22, borderRadius: 16, border: '1px solid rgba(255,255,255,0.08)' }}>
+      <div className="glass-panel" style={{ padding: 22, borderRadius: 16, border: '1px solid hsl(var(--border))' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 16 }}>
           <div>
             <h2 style={{ fontSize: 16, fontWeight: 700, margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -637,7 +637,7 @@ const BillingScreen: React.FC = () => {
             <select
               value={agentFilter}
               onChange={(e) => setAgentFilter(e.target.value)}
-              style={{ padding: '7px 10px', borderRadius: 8, fontSize: 12, background: '#121218', color: '#fff', border: '1px solid rgba(255,255,255,0.12)' }}
+              style={{ padding: '7px 10px', borderRadius: 8, fontSize: 12, background: 'hsl(var(--card))', color: 'hsl(var(--foreground))', border: '1px solid hsl(var(--border))' }}
             >
               <option value="all">All Agents</option>
               <option value="prospect_discovery">Prospect Discovery</option>
@@ -647,7 +647,7 @@ const BillingScreen: React.FC = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              style={{ padding: '7px 10px', borderRadius: 8, fontSize: 12, background: '#121218', color: '#fff', border: '1px solid rgba(255,255,255,0.12)' }}
+              style={{ padding: '7px 10px', borderRadius: 8, fontSize: 12, background: 'hsl(var(--card))', color: 'hsl(var(--foreground))', border: '1px solid hsl(var(--border))' }}
             >
               <option value="all">All Statuses</option>
               <option value="verified">Verified</option>
@@ -660,11 +660,11 @@ const BillingScreen: React.FC = () => {
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
-              style={{ padding: '6px 10px', borderRadius: 8, fontSize: 12, background: '#121218', color: '#fff', border: '1px solid rgba(255,255,255,0.12)' }}
+              style={{ padding: '6px 10px', borderRadius: 8, fontSize: 12, background: 'hsl(var(--card))', color: 'hsl(var(--foreground))', border: '1px solid hsl(var(--border))' }}
             />
             <button
               onClick={loadAll}
-              style={{ padding: '7px 10px', borderRadius: 8, fontSize: 12, background: 'rgba(255,255,255,0.06)', color: '#fff', border: '1px solid rgba(255,255,255,0.12)', cursor: 'pointer' }}
+              style={{ padding: '7px 10px', borderRadius: 8, fontSize: 12, background: 'hsl(var(--secondary))', color: 'hsl(var(--foreground))', border: '1px solid hsl(var(--border))', cursor: 'pointer' }}
             >
               <RefreshCw size={13} />
             </button>
@@ -674,7 +674,7 @@ const BillingScreen: React.FC = () => {
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', textAlign: 'left', color: 'hsl(var(--muted-foreground))', fontSize: 11, textTransform: 'uppercase' }}>
+              <tr style={{ borderBottom: '1px solid hsl(var(--border))', textAlign: 'left', color: 'hsl(var(--muted-foreground))', fontSize: 11, textTransform: 'uppercase' }}>
                 <th style={{ padding: '10px 8px' }}></th>
                 <th style={{ padding: '10px 8px' }}>Agent</th>
                 <th style={{ padding: '10px 8px' }}>Task Performed</th>
@@ -708,7 +708,7 @@ const BillingScreen: React.FC = () => {
                     <React.Fragment key={row.id}>
                       <tr
                         onClick={() => setExpandedId(isOpen ? null : row.id)}
-                        style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', cursor: 'pointer' }}
+                        style={{ borderBottom: '1px solid hsl(var(--border))', cursor: 'pointer' }}
                       >
                         <td style={{ padding: '12px 8px', width: 24 }}>
                           {isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}

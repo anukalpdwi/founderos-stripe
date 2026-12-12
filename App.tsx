@@ -64,13 +64,13 @@ const LandingPage: React.FC<{ theme: 'dark' | 'light' }> = ({ theme }) => {
 };
 
 const App: React.FC = () => {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
   const { user, isAuthenticated, needsOnboarding } = useAuth();
   
   const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark');
 
   return (
-    <div className={`min-h-screen relative selection:bg-indigo-500/30 selection:text-white transition-colors duration-300 ${theme === 'dark' ? 'dark' : ''}`}>
+    <div className={`min-h-screen relative selection:bg-indigo-500/20 selection:text-indigo-950 dark:selection:text-white transition-colors duration-300 ${theme === 'dark' ? 'dark' : ''}`}>
       <Routes>
         <Route path="/" element={<LandingPage theme={theme} />} />
         
