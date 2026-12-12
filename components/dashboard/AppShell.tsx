@@ -48,7 +48,7 @@ const AppShell: React.FC<AppShellProps> = ({ theme, toggleTheme }) => {
   });
   const [collapsed, setCollapsed] = useState(false);
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { user, token, logout } = useAuth();
 
   const handleLogout = () => { logout(); navigate('/'); };
   const userName = user?.name?.split(' ')[0] || 'Founder';
@@ -304,6 +304,7 @@ const AppShell: React.FC<AppShellProps> = ({ theme, toggleTheme }) => {
 
         {/* Content */}
         <main style={{ flex: 1, overflowY: 'auto', padding: activeScreen === 'home' ? 0 : '32px 40px', display: 'flex', flexDirection: 'column' }} className="custom-scrollbar">
+          {token === 'browser-demo-session' && <div role="status" style={{ padding: '10px 20px', background: '#2b2140', color: '#e9d5ff', fontSize: 13, borderBottom: '1px solid #6d4aa4' }}>Browser demo · Connect the backend to save work or use payment features.</div>}
           <div style={{ flex: 1, width: '100%', maxWidth: activeScreen === 'home' ? 'none' : 1280, margin: '0 auto', display: 'flex', flexDirection: 'column', height: '100%' }}>
             <div style={{ flex: 1, display: activeScreen === 'home' ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
               <HomeScreen userName={userName} userId={user?.id || ''} onNavigate={(s: string) => setActiveScreen(s as ScreenId)} />

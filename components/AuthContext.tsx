@@ -53,6 +53,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
       if (savedToken && savedUser) {
         try {
+          if (savedToken === 'browser-demo-session') {
+            setUser(JSON.parse(savedUser));
+            setToken(savedToken);
+            setNeedsOnboarding(false);
+            setIsLoading(false);
+            return;
+          }
           // Verify token validity with backend
           const res = await fetch(`${API_ORIGIN}/api/v1/auth/check`, {
             headers: { 'Authorization': `Bearer ${savedToken}` }

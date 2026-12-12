@@ -88,25 +88,12 @@ const AuthPage: React.FC<AuthPageProps> = ({ isDark }) => {
     }
   };
 
-  const handleDemo = async (e: React.FormEvent) => {
+  const handleDemo = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
     setError(null);
-    try {
-      const res = await fetch(`${API_ORIGIN}/api/v1/auth/demo`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || 'Demo access is unavailable');
-      login(data.user, data.access_token, false);
-      navigate('/dashboard', { replace: true });
-    } catch (err: any) {
-      setError(err.message || 'Could not open demo');
-    } finally {
-      setIsLoading(false);
-    }
+    const demoUser = { id: 'browser-demo', name: email.split('@')[0], email };
+    login(demoUser, 'browser-demo-session', false);
+    navigate('/dashboard', { replace: true });
   };
 
   return (

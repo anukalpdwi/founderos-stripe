@@ -43,35 +43,6 @@ class LoginRequest(BaseModel):
     password: str
 
 
-class DemoRequest(BaseModel):
-    email: EmailStr
-
-
-@router.post("/demo", response_model=Token)
-async def demo_login(request: DemoRequest):
-    """Create an isolated, short-lived demo user without claiming email ownership."""
-    if os.getenv("ENABLE_DEMO_ACCESS", "").lower() != "true":
-        raise HTTPException(status_code=403, detail="Demo access is disabled")
-
-    from datetime import timedelta
-    from uuid import uuid4
-    from app.db.database import get_db_connection
-    from app.services.auth_service import create_access_token, create_user
-
-    demo_email = f"demo-{uuid4().hex}@founderos.invalid"
-    user_data = create_user(email=demo_email, name=request.email.split("@")[0], auth_provider="demo")
-    connection = get_db_connection()
-    try:
-        connection.execute("UPDATE users SET onboarding_completed=1 WHERE id=?", (user_data["id"],))
-        connection.commit()
-    finally:
-        connection.close()
-
-    user_data["onboarding_completed"] = True
-    token = create_access_token({"sub": user_data["id"], "email": demo_email, "demo": True}, timedelta(hours=12))
-    return Token(access_token=token, user=User(**user_data), needs_onboarding=False)
-
-
 class GoogleAuthRequest(BaseModel):
     code: Optional[str] = None  # OAuth2 authorization code
     credential: Optional[str] = None  # Legacy: Google ID token from GSI
