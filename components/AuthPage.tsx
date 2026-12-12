@@ -131,22 +131,6 @@ const AuthPage: React.FC<AuthPageProps> = ({ isDark }) => {
           transition={{ delay: 0.1 }}
           className={`${colors.surface} ${colors.border} border rounded-3xl p-8 shadow-2xl`}
         >
-          {/* Tab Switcher */}
-          <div className={`flex rounded-xl ${isDark ? 'bg-white/5' : 'bg-gray-100'} p-1 mb-6`}>
-            {(['demo', 'login', 'signup'] as const).map((tab) => (
-              <button
-                key={tab}
-                onClick={() => { setMode(tab); setError(null); }}
-                className={`flex-1 py-2.5 px-4 rounded-lg font-medium transition-all ${mode === tab
-                  ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-white shadow-lg'
-                  : `${colors.textSec} hover:text-white`
-                  }`}
-              >
-                {tab === 'demo' ? 'Demo' : tab === 'login' ? 'Sign In' : 'Sign Up'}
-              </button>
-            ))}
-          </div>
-
           {/* Error Message */}
           <AnimatePresence>
             {error && (
